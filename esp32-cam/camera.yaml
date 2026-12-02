@@ -1,0 +1,31 @@
+dashboard_import:
+  package_import_url: 'github://noerrra/esphometemplates/esp32-cam/camera.yaml@main'
+  import_full_config: false
+
+# Required for esp32_camera frame buffers
+psram:
+
+i2c:
+  - id: camera_i2c
+    sda: GPIO26
+    scl: GPIO27
+
+esp32_camera:
+  name: "${device_name} Camera"
+  external_clock:
+    pin: GPIO0
+    frequency: 20MHz
+  i2c_id: camera_i2c
+  data_pins: [GPIO5, GPIO18, GPIO19, GPIO21, GPIO36, GPIO39, GPIO34, GPIO35]
+  vsync_pin: GPIO25
+  href_pin: GPIO23
+  pixel_clock_pin: GPIO22
+  power_down_pin: GPIO32
+  # Balanced settings for Frigate detection without overheating the ESP32-S
+  resolution: 640x480
+  max_framerate: 10 fps
+  jpeg_quality: 12
+
+rtsp_server:
+  port: 554
+  max_connections: 2
