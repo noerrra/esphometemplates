@@ -57,17 +57,18 @@ sensor:
             state: !lambda |-
               int seconds = round(id(sensor_uptime).get_raw_state());
               int days = seconds / (24 * 3600);
-              seconds = seconds % (24 * 3600);
+              seconds %= (24 * 3600);
               int hours = seconds / 3600;
-              seconds = seconds % 3600;
-              int minutes = seconds /  60;
-              seconds = seconds % 60;
-              return (
-                (days ? String(days) + "d " : "") +
-                (hours ? String(hours) + "h " : "") +
-                (minutes ? String(minutes) + "m " : "") +
-                (String(seconds) + "s")
-              ).c_str();
+              seconds %= 3600;
+              int minutes = seconds / 60;
+              seconds %= 60;
+              char buf[32];
+              int pos = 0;
+              if (days) pos += snprintf(buf + pos, sizeof(buf) - pos, "%dd ", days);
+              if (hours) pos += snprintf(buf + pos, sizeof(buf) - pos, "%dh ", hours);
+              if (minutes) pos += snprintf(buf + pos, sizeof(buf) - pos, "%dm ", minutes);
+              snprintf(buf + pos, sizeof(buf) - pos, "%ds", seconds);
+              return std::string(buf);
 
 # Provide a pre-built button for restarting the device
 button:
