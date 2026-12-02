@@ -12,9 +12,9 @@ substitutions:
   device_ip: 'xxx.thenoerrs.com'
 
   # Project Substitutions (not intended for user substitution)
-  device_model: 'Sonoff s31'
-  device_make: 'Sonoff'
-  package_version: '2026-05-29'
+  device_model: 'ESP32-CAM'
+  device_make: 'Esp32'
+  package_version: '2026-12-01'
   package_url: 'github://noerrra/esphometemplates/esp32-cam.yaml@main'
 
 # Allow importing this package
@@ -38,4 +38,4 @@ packages:
     refresh: 0d
     files:
       - esp32-cam/board.yaml
-      - esp32-cam/camera.yaml
+      # - esp32-cam/camera.yaml
